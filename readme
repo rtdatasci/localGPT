@@ -1,0 +1,27 @@
+# in powershell terminal, run: 
+conda init powershell  # for shell interaction; alternatively conda init bash
+conda activate localGPT  # this works in cmd terminal-- when activate  it shows (localGPT): C\....
+# alternatively: activate localGPT # in powershell terminal
+
+# or select git bash in terminal
+conda activate localGPT
+
+
+cd into localGPT cloned folder
+pip install -r requirements.txt 
+
+# encountered following package conflict:
+The conflict is caused by:
+    The user requested protobuf==3.20.0
+    onnx 1.14.1 depends on protobuf>=3.20.2
+resolve:  remove package versions to allow pip attempt to solve the dependency conflict
+pip install protobuf
+
+# additional error in wheel building due to missing VS tools (downloaded from suggested website for windows)
+ERROR: Failed building wheel for chroma-hnswlib
+error: Microsoft Visual C++ 14.0 or greater is required. Get it with "Microsoft C++ Build Tools": https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+python ingest.py --device_type cpu
+#This will create a new folder called DB and use it for the newly created vector store. You can ingest as many documents as you want, and all will be accumulated in the local embeddings database. If you want to start from an empty database, delete the DB and reingest your documents.
+
+#Note: When you run this for the first time, it will need internet access to download the embedding model (default: Instructor Embedding). In the subsequent runs, no data will leave your local environment and you can ingest data without internet connection.
